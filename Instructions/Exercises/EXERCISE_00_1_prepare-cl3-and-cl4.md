@@ -14,7 +14,7 @@ lab:
 **Goal:** Get CL3 and CL4 into the training tenant and your device group under names that everybody can find, and sign in with Windows Hello.
 
 > [!IMPORTANT]
-> **Online participants (Fast Lane Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. On a German keyboard, pick **English (US)** when CL3 and CL4 ask for the layout during OOBE – that is the only way to type characters such as `@` and `-`. Any other layout scatters them across odd keys (not simply the US positions).
+> **Online participants (Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. On a German keyboard, pick **English (US)** when CL3 and CL4 ask for the layout during OOBE – that is the only way to type characters such as `@` and `-`. Any other layout scatters them across odd keys (not simply the US positions).
 >
 > **Working from a Mac, or a character still missing?** At OOBE, press **Shift+F10**, type `osk` and press Enter. The on-screen keyboard opens, and you click the characters you need.
 >
