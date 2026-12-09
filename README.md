@@ -26,7 +26,7 @@ Troubleshooting method and service-side tools, log files, registration and enrol
 
 ### Day 2 – Troubleshooting apps, compliance and security
 
-App deployment and the Intune Management Extension, scripts and remediations, compliance and Conditional Access, SSO and Microsoft Entra Kerberos, legacy management conflicts (demo), support, retire and community tools, endpoint security and Microsoft Defender for Endpoint on the client.
+App deployment and the Intune Management Extension, scripts and remediations, compliance and Conditional Access, SSO and Microsoft Entra Kerberos, legacy management conflicts (demo), support, retire and community tools on the client.
 
 | Exercise | Title | Time |
 |---|---|---|
@@ -35,21 +35,32 @@ App deployment and the Intune Management Extension, scripts and remediations, co
 | 6.2 | [Reinstall a required app on demand](Instructions/Exercises/EXERCISE_06_2_reinstall-a-required-app-on-demand.md) | 25 min |
 | 7.1 | [Break and repair compliance](Instructions/Exercises/EXERCISE_07_1_break-and-repair-compliance.md) | 30 min |
 | 8.1 | [Reach file shares with Windows Hello](Instructions/Exercises/EXERCISE_08_1_reach-file-shares-with-windows-hello.md) | 45 min |
-| 11.1 | [Troubleshoot endpoint security](Instructions/Exercises/EXERCISE_11_1_troubleshoot-endpoint-security.md) (draft) | 75 min |
+| 10.1 | [Read your device with the Intune Debug Toolkit](Instructions/Exercises/EXERCISE_10_1_read-your-device-with-the-intune-debug-toolkit.md) (draft) | 35 min |
 
-### Day 3 – Advanced troubleshooting and scripting
+### Day 3 – Automating Intune operations
 
-Windows LAPS and Endpoint Privilege Management on the client; Microsoft Graph and a script toolbox for support cases; compliance history from reports, the Data Warehouse and the audit log; writing and checking scripts with AI; a read-only look at iOS and Android devices; demos of change audit, Device query and Remote Help; a final partner case with scenarios from all three days.
+Microsoft Graph for support questions, safe bulk changes, the Win32 app pipeline, builders for custom compliance and remediations, reports, the Data Warehouse and dashboards, writing and checking scripts with AI, alerts on Intune changes (demo), and a final case solved without the admin center.
 
 | Exercise | Title | Time |
 |---|---|---|
-| 12.1 | [Troubleshoot LAPS and EPM](Instructions/Exercises/EXERCISE_12_1_troubleshoot-laps-and-epm.md) (draft) | 60 min |
-| 13.1 | [Troubleshoot with Microsoft Graph](Instructions/Exercises/EXERCISE_13_1_troubleshoot-with-microsoft-graph.md) | 30 min |
-| 13.2 | [Build your troubleshooting toolbox](Instructions/Exercises/EXERCISE_13_2_build-your-troubleshooting-toolbox.md) (draft) | 90 min |
-| 13.3 | [Prove when it broke](Instructions/Exercises/EXERCISE_13_3_prove-when-it-broke.md) (draft, if time permits) | 30 min |
-| 14.1 | [Write troubleshooting scripts with AI](Instructions/Exercises/EXERCISE_14_1_write-troubleshooting-scripts-with-ai.md) (draft) | 60 min |
-| 15.1 | [Read a mobile device](Instructions/Exercises/EXERCISE_15_1_read-a-mobile-device.md) (draft, if time permits) | 30 min |
-| 16.1 | [Partner breaks, you fix](Instructions/Exercises/EXERCISE_16_1_partner-breaks-you-fix.md) (draft) – final case with scenarios from all three days | 60 min |
+| 12.1 | [Answer "what hits this device?"](Instructions/Exercises/EXERCISE_12_1_answer-what-hits-this-device.md) (draft) | 50 min |
+| 13.1 | [Rename policies with a dry run and an undo](Instructions/Exercises/EXERCISE_13_1_rename-policies-with-a-dry-run-and-an-undo.md) (draft) | 25 min |
+| 13.2 | [Ship a Win32 app with one script call](Instructions/Exercises/EXERCISE_13_2_ship-a-win32-app-with-one-script-call.md) (draft) | 35 min |
+| 14.1 | [Detect, enforce, prove](Instructions/Exercises/EXERCISE_14_1_detect-enforce-prove.md) (draft) | 45 min |
+| 15.1 | [Prove when it broke](Instructions/Exercises/EXERCISE_15_1_prove-when-it-broke.md) (draft) | 45 min |
+| 16.1 | [Write a script with AI and check it](Instructions/Exercises/EXERCISE_16_1_write-a-script-with-ai-and-check-it.md) (draft) | 30 min |
+| 16.2 | [Find it without the portal](Instructions/Exercises/EXERCISE_16_2_find-it-without-the-portal.md) (draft) – final case | 40 min |
+
+### Builders
+
+Web pages that write scripts and rule files for you. They sign in nowhere and send nothing; everything stays in your browser.
+
+| Builder | Use |
+|---|---|
+| [Custom compliance builder](https://happelm.github.io/FL-IntuneTS/Labfiles/Builders/compliance-builder.html) | Discovery script and JSON rules file for a custom compliance policy (Exercise 14.1) |
+| [Remediation builder](https://happelm.github.io/FL-IntuneTS/Labfiles/Builders/remediation-builder.html) | Detection and remediation script pair (Exercise 14.1) |
+| [Dashboard builder](https://happelm.github.io/FL-IntuneTS/Labfiles/Builders/dashboard-builder.html) | Read-only script that writes an HTML dashboard from Graph (Exercise 15.1) |
+| [Intune alert builder](https://happelm.github.io/FL-IntuneTS/Labfiles/Builders/intune-alert-builder.html) | KQL and ARM templates for alerts on Intune changes and connector status (demo, Lesson 15) |
 
 ### Appendix
 
@@ -64,6 +75,8 @@ Windows LAPS and Endpoint Privilege Management on the client; Microsoft Graph an
 [Hybrid join and Microsoft Entra Kerberos](Instructions/Demos/hybrid-join-entra-kerberos.md) – setup checklist for the CL1/CL2 demo in the trainer pod
 
 [MDM wins over GP demo](Instructions/Demos/mdm-wins-over-gp-demo.md) – GPO-01 / Intune conflict on CL1 in the trainer pod
+
+[Alerts on Intune changes and a browser helpdesk view](Instructions/Demos/alerts-and-helpdesk.md) – Lesson 15, Azure Monitor alerts and a helpdesk page with delegated Graph
 
 ## About this guide
 
