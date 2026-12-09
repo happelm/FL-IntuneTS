@@ -2,7 +2,7 @@
 title: 'Exercise 10.1 – Read your device with the Intune Debug Toolkit'
 lab:
     title: 'Exercise 10.1 – Read your device with the Intune Debug Toolkit'
-    module: 'Day 2 – Troubleshooting apps, compliance and security'
+    module: 'Day 2 – Troubleshooting apps, compliance and support'
 ---
 
 # Exercise 10.1 – Read your device with the Intune Debug Toolkit
