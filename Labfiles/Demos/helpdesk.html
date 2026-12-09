@@ -1,0 +1,400 @@
+---
+layout: default
+title: 'Help Desk Tool'
+---
+
+{% raw %}
+<style>
+  .hd .hd-hero { margin: 0 0 18px; } .hd .hd-hero svg { width: 100%; max-width: 900px; height: auto; display: block; }
+  .hd fieldset { border: 1px solid #d0d7de; border-radius: 6px; padding: 12px 16px 16px; margin: 0 0 20px; min-width: 0; }
+  .hd legend { font-weight: 600; padding: 0 6px; }
+  .hd label { display: block; font-weight: 600; font-size: 14px; margin: 10px 0 4px; }
+  .hd .hint { font-weight: 400; color: #57606a; font-size: 13px; }
+  .hd input[type=text] { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid #d0d7de; border-radius: 6px; background: #fff; }
+  .hd .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+  .hd button { font: inherit; font-size: 14px; padding: 5px 14px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; }
+  .hd button.primary { background: #0078d4; border-color: #0078d4; color: #fff; }
+  .hd button.danger { color: #cf222e; }
+  .hd button.small { font-size: 12px; padding: 2px 10px; }
+  .hd button:disabled { opacity: .5; cursor: default; }
+  .hd .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .hd .msg { font-size: 14px; margin: 8px 0; }
+  .hd .msg.err { color: #cf222e; }
+  .hd .msg.ok { color: #1a7f37; }
+  .hd .who { font-size: 13px; color: #57606a; }
+  .hd .list { display: table; width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hd .list td, .hd .list th { padding: 5px 8px; border-bottom: 1px solid #eaeef2; text-align: left; overflow-wrap: anywhere; }
+  .hd .list tr.pick { cursor: pointer; }
+  .hd .list tr.pick:hover { background: #f6f8fa; }
+  .hd .list tr.sel { background: #ddf4ff; }
+  .hd .kv { display: table; width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hd .kv td { padding: 4px 8px; border-bottom: 1px solid #eaeef2; overflow-wrap: anywhere; }
+  .hd .kv td:first-child { width: 35%; color: #57606a; }
+  .hd .list th { white-space: nowrap; }
+  .hd .badge { white-space: nowrap; display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid #d0d7de; }
+  .hd .badge.good { color: #1a7f37; border-color: #1a7f37; }
+  .hd .badge.bad { color: #cf222e; border-color: #cf222e; }
+  .hd .pw { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 15px; padding: 2px 6px; background: #f6f8fa; border-radius: 4px; }
+  .hd .hidden { display: none !important; }
+  main.content { max-width: none; }
+  .hd .blades { display: flex; gap: 12px; overflow-x: auto; align-items: flex-start; padding-bottom: 8px; scroll-behavior: smooth; }
+  .hd .blade { flex: 0 0 auto; width: 420px; border: 1px solid #d0d7de; border-top: 3px solid #0078d4; border-radius: 6px; padding: 10px 14px 14px; background: #fff; max-height: 78vh; overflow-y: auto; box-sizing: border-box; }
+  .hd .blade.wide { width: 520px; }
+  .hd .blade header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .hd .blade header h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  .hd .blade .x { border: none; background: none; font-size: 18px; line-height: 1; padding: 2px 6px; cursor: pointer; color: #57606a; }
+  .hd .blade h4 { margin: 14px 0 4px; font-size: 14px; }
+  @media (max-width: 900px) { .hd .blade, .hd .blade.wide { width: 88vw; } }
+</style>
+
+<div class="hd">
+<h1>Help Desk Tool</h1>
+<figure class="hd-hero" aria-label="How the Help Desk tool works">
+<svg viewBox="0 0 900 190" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, -apple-system, sans-serif">
+  <defs><marker id="hdArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0078d4"/></marker></defs>
+  <rect x="0" y="0" width="900" height="190" rx="10" fill="#f3f8fd"/>
+  <!-- agent -->
+  <g transform="translate(40,30)">
+    <rect width="160" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
+    <circle cx="80" cy="42" r="16" fill="#243a5e"/>
+    <path d="M52 82 q28 -30 56 0" fill="#243a5e"/>
+    <path d="M60 42 a20 20 0 0 1 40 0" fill="none" stroke="#0078d4" stroke-width="4"/>
+    <rect x="56" y="40" width="7" height="12" rx="3" fill="#0078d4"/><rect x="97" y="40" width="7" height="12" rx="3" fill="#0078d4"/>
+    <text x="80" y="104" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Help desk agent</text>
+  </g>
+  <!-- browser -->
+  <g transform="translate(250,30)">
+    <rect width="160" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
+    <rect x="14" y="14" width="132" height="62" rx="4" fill="#e6f0fa"/>
+    <rect x="14" y="14" width="132" height="12" rx="4" fill="#0078d4"/>
+    <rect x="22" y="34" width="36" height="34" rx="2" fill="#fff"/><rect x="62" y="34" width="36" height="34" rx="2" fill="#fff"/><rect x="102" y="34" width="36" height="34" rx="2" fill="#fff"/>
+    <text x="80" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Browser page</text>
+    <text x="80" y="115" text-anchor="middle" font-size="11" fill="#57606a">no server, no secret</text>
+  </g>
+  <!-- graph -->
+  <g transform="translate(460,30)">
+    <rect width="160" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
+    <g stroke="#0078d4" stroke-width="2"><line x1="80" y1="44" x2="52" y2="28"/><line x1="80" y1="44" x2="108" y2="28"/><line x1="80" y1="44" x2="52" y2="66"/><line x1="80" y1="44" x2="108" y2="66"/></g>
+    <circle cx="80" cy="44" r="11" fill="#0078d4"/><circle cx="52" cy="28" r="7" fill="#50e6ff"/><circle cx="108" cy="28" r="7" fill="#50e6ff"/><circle cx="52" cy="66" r="7" fill="#50e6ff"/><circle cx="108" cy="66" r="7" fill="#50e6ff"/>
+    <text x="80" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Microsoft Graph</text>
+    <text x="80" y="115" text-anchor="middle" font-size="11" fill="#57606a">delegated, your token</text>
+  </g>
+  <!-- intune -->
+  <g transform="translate(670,30)">
+    <rect width="190" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
+    <rect x="22" y="20" width="62" height="42" rx="4" fill="#243a5e"/><rect x="28" y="26" width="50" height="30" fill="#e6f0fa"/><rect x="45" y="62" width="16" height="6" fill="#243a5e"/>
+    <rect x="98" y="18" width="26" height="46" rx="5" fill="#243a5e"/><rect x="102" y="24" width="18" height="32" fill="#e6f0fa"/>
+    <path d="M150 18 l18 7 v14 c0 12 -8 20 -18 24 c-10 -4 -18 -12 -18 -24 v-14 z" fill="#008575"/>
+    <path d="M142 40 l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="3"/>
+    <text x="95" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Intune and Entra</text>
+    <text x="95" y="115" text-anchor="middle" font-size="11" fill="#57606a">RBAC, scope tags, MAA, audit</text>
+  </g>
+  <g stroke="#0078d4" stroke-width="2.5" marker-end="url(#hdArr)"><line x1="204" y1="90" x2="244" y2="90"/><line x1="414" y1="90" x2="454" y2="90"/><line x1="624" y1="90" x2="664" y2="90"/></g>
+  <text x="450" y="176" text-anchor="middle" font-size="12" fill="#57606a">Find user → pick device → compliance, LAPS, sync, restart</text>
+</svg>
+</figure>
+
+<p><strong>Draft:</strong> a browser-only helpdesk view for typical first-level tasks. You sign in with your own account, so Intune RBAC, scope tags and Multi Admin Approval apply, and the audit log shows you. Nothing is sent anywhere except to Microsoft sign-in and Microsoft Graph.</p>
+
+<fieldset id="setup">
+  <legend>Connection</legend>
+  <div class="row">
+    <div><label for="tenantId">Tenant ID <span class="hint">directory (tenant) ID of the app registration</span></label><input type="text" id="tenantId" autocomplete="off" spellcheck="false"></div>
+    <div><label for="clientId">Client ID <span class="hint">application (client) ID</span></label><input type="text" id="clientId" autocomplete="off" spellcheck="false"></div>
+  </div>
+  <p class="hint">Stored only in this browser (local storage). The app registration needs the platform <strong>Single-page application</strong> with this page as redirect URI: <code id="redirectShow"></code></p>
+  <div class="actions">
+    <button class="primary" id="signIn">Sign in</button>
+    <button id="signOut" class="hidden">Sign out</button>
+    <span class="who" id="who"></span>
+  </div>
+  <div class="msg" id="setupMsg"></div>
+</fieldset>
+
+<div class="blades">
+<section class="blade hidden" id="searchBox">
+  <header><h3>Find</h3></header>
+  <label for="q">User or device <span class="hint">name, UPN or start of a device name</span></label>
+  <input type="text" id="q" autocomplete="off" spellcheck="false">
+  <div class="actions">
+    <button class="primary" id="findUser">Find user</button>
+    <button id="findDevice">Find device</button>
+  </div>
+  <div class="msg" id="findMsg"></div>
+  <table class="list" id="results"></table>
+</section>
+
+<section class="blade hidden" id="devBox">
+  <header><h3 id="devTitle">Devices</h3><button class="x" data-close="devBox" title="Close">×</button></header>
+  <table class="list" id="devices"></table>
+  <div class="msg" id="devMsg"></div>
+</section>
+
+<section class="blade wide hidden" id="detailBox">
+  <header><h3 id="detailTitle">Device</h3><button class="x" data-close="detailBox" title="Close">×</button></header>
+  <div class="actions" style="margin-top:0">
+    <button id="btnSync">Sync</button>
+    <button id="btnReboot" class="danger">Restart</button>
+    <button id="btnLaps">LAPS password</button>
+    <button id="btnRefresh">Refresh</button>
+  </div>
+  <div class="msg" id="actMsg"></div>
+  <div id="lapsOut" class="hidden">
+    <table class="kv" id="laps"></table>
+  </div>
+  <h4>Overview</h4>
+  <table class="kv" id="detail"></table>
+  <h4>Compliance policies</h4>
+  <table class="list" id="compliance"></table>
+  <p class="hint"><a id="intuneLink" target="_blank" rel="noopener">Open in Intune admin center ↗</a></p>
+</section>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@4.13.0/lib/msal-browser.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var GRAPH = 'https://graph.microsoft.com/';
+  var SCOPES = [
+    'User.Read',
+    'User.ReadBasic.All',
+    'DeviceManagementManagedDevices.Read.All',
+    'DeviceManagementConfiguration.Read.All',
+    'DeviceManagementManagedDevices.PrivilegedOperations.All',
+    'DeviceLocalCredential.Read.All'
+  ];
+  var redirectUri = location.origin + location.pathname;
+  var pca = null, account = null, current = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function setMsg(el, text, kind) { el.textContent = text || ''; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+  function fmtDate(s) { if (!s || s.indexOf('0001-') === 0) return '–'; var d = new Date(s); return isNaN(d) ? s : d.toLocaleString(); }
+  function store(k, v) { try { localStorage.setItem('hd.' + k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem('hd.' + k) || ''; } catch (e) { return ''; } }
+  function isGuid(s) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s); }
+  function show(id, on) { $(id).classList.toggle('hidden', !on); }
+
+  $('redirectShow').textContent = redirectUri;
+  $('tenantId').value = load('tenantId');
+  $('clientId').value = load('clientId');
+
+  async function init() {
+    var tenantId = $('tenantId').value.trim(), clientId = $('clientId').value.trim();
+    if (!isGuid(tenantId) || !isGuid(clientId)) return false;
+    pca = await msal.createStandardPublicClientApplication({
+      auth: { clientId: clientId, authority: 'https://login.microsoftonline.com/' + tenantId, redirectUri: redirectUri },
+      cache: { cacheLocation: 'sessionStorage' }
+    });
+    var res = await pca.handleRedirectPromise();
+    account = (res && res.account) || pca.getAllAccounts()[0] || null;
+    if (account) pca.setActiveAccount(account);
+    signedInUi();
+    return true;
+  }
+
+  function signedInUi() {
+    var on = !!account;
+    show('signIn', !on); show('signOut', on); show('searchBox', on);
+    $('who').textContent = on ? 'Signed in as ' + account.username : '';
+    $('tenantId').disabled = on; $('clientId').disabled = on;
+  }
+
+  async function token() {
+    try {
+      return (await pca.acquireTokenSilent({ scopes: SCOPES, account: account })).accessToken;
+    } catch (e) {
+      if (e instanceof msal.InteractionRequiredAuthError) { await pca.acquireTokenRedirect({ scopes: SCOPES, account: account }); }
+      throw e;
+    }
+  }
+
+  async function graph(method, path, extraHeaders, body) {
+    var headers = { Authorization: 'Bearer ' + await token() };
+    for (var h in (extraHeaders || {})) headers[h] = extraHeaders[h];
+    var opts = { method: method, headers: headers };
+    if (body) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    var r = await fetch(GRAPH + path, opts);
+    if (r.status === 204) return null;
+    var res = null; try { res = await r.json(); } catch (e) {}
+    if (!r.ok) {
+      var m = res && res.error ? (res.error.code + ': ' + res.error.message) : ('HTTP ' + r.status);
+      var err = new Error(m); err.status = r.status; throw err;
+    }
+    return res;
+  }
+
+  // ---------- sign-in ----------
+  $('signIn').addEventListener('click', async function () {
+    var tenantId = $('tenantId').value.trim(), clientId = $('clientId').value.trim();
+    if (!isGuid(tenantId) || !isGuid(clientId)) { setMsg($('setupMsg'), 'Enter tenant ID and client ID (GUIDs).', 'err'); return; }
+    store('tenantId', tenantId); store('clientId', clientId);
+    try {
+      if (!pca) await init();
+      if (!account) await pca.loginRedirect({ scopes: SCOPES });
+    } catch (e) { setMsg($('setupMsg'), e.message, 'err'); }
+  });
+  $('signOut').addEventListener('click', function () { pca.logoutRedirect({ account: account, postLogoutRedirectUri: redirectUri }); });
+
+  // ---------- find ----------
+  function q() { return $('q').value.trim().replace(/["'\\]/g, ''); }
+
+  $('findUser').addEventListener('click', async function () {
+    var s = q(); if (s.length < 2) { setMsg($('findMsg'), 'Type at least two characters.', 'err'); return; }
+    setMsg($('findMsg'), 'Searching …'); $('results').innerHTML = '';
+    try {
+      var path = 'v1.0/users?$search=' + encodeURIComponent('"displayName:' + s + '" OR "userPrincipalName:' + s + '"') +
+        '&$select=id,displayName,userPrincipalName&$top=15';
+      var r = await graph('GET', path, { ConsistencyLevel: 'eventual' });
+      var users = r.value || [];
+      setMsg($('findMsg'), users.length ? users.length + ' user(s) – select one.' : 'No user found.');
+      $('results').innerHTML = users.map(function (u) {
+        return '<tr class="pick" data-upn="' + esc(u.userPrincipalName) + '" data-name="' + esc(u.displayName) + '"><td>' + esc(u.displayName) + '<br><span class="hint">' + esc(u.userPrincipalName) + '</span></td></tr>';
+      }).join('');
+    } catch (e) { setMsg($('findMsg'), e.message, 'err'); }
+  });
+
+  $('results').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr[data-upn]'); if (!tr) return;
+    Array.prototype.forEach.call($('results').rows, function (r) { r.classList.remove('sel'); });
+    tr.classList.add('sel');
+    // managedDevices doesn't support $filter on userId (400 Unsupported parameter) – filter on the UPN
+    listDevices("userPrincipalName eq '" + tr.dataset.upn.replace(/'/g, "''") + "'", 'Devices of ' + tr.dataset.name);
+  });
+
+  $('findDevice').addEventListener('click', function () {
+    var s = q(); if (s.length < 2) { setMsg($('findMsg'), 'Type at least two characters.', 'err'); return; }
+    $('results').innerHTML = ''; setMsg($('findMsg'), '');
+    listDevices("startswith(deviceName,'" + s + "')", 'Devices starting with ' + s);
+  });
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('findUser').click(); });
+
+  var DEV_SELECT = 'id,deviceName,operatingSystem,osVersion,complianceState,lastSyncDateTime,userPrincipalName,userDisplayName,model,manufacturer,serialNumber,azureADDeviceId,managedDeviceOwnerType,enrolledDateTime,isEncrypted';
+
+  function reveal(id) { var el = $(id); setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'end' }); }, 30); }
+  document.querySelector('.hd .blades').addEventListener('click', function (e) {
+    var id = e.target.dataset && e.target.dataset.close; if (!id) return;
+    show(id, false); if (id === 'devBox') show('detailBox', false);
+  });
+
+  async function listDevices(filter, title) {
+    show('devBox', true); show('detailBox', false); reveal('devBox');
+    $('devTitle').textContent = title; $('devices').innerHTML = ''; setMsg($('devMsg'), 'Loading …');
+    try {
+      var r = await graph('GET', 'v1.0/deviceManagement/managedDevices?$filter=' + encodeURIComponent(filter) + '&$select=' + DEV_SELECT + '&$top=50');
+      var list = r.value || [];
+      setMsg($('devMsg'), list.length ? '' : 'No managed devices – or none in your RBAC scope.');
+      $('devices').innerHTML = list.length ? '<tr><th>Device</th><th>Compliance</th><th>Last sync</th></tr>' + list.map(function (d) {
+        return '<tr class="pick" data-dev="' + esc(d.id) + '"><td>' + esc(d.deviceName) + '<br><span class="hint">' + esc(d.operatingSystem + ' ' + d.osVersion) + '</span></td><td>' + badge(d.complianceState) +
+          '</td><td>' + esc(fmtDate(d.lastSyncDateTime)) + '</td></tr>';
+      }).join('') : '';
+    } catch (e) { setMsg($('devMsg'), e.message, 'err'); }
+  }
+
+  function badge(state) {
+    var k = String(state || '').toLowerCase().replace(/[\s-]/g, '');
+    var cls = k === 'compliant' ? 'good' : (/^(non|not)compliant|error|conflict/.test(k) ? 'bad' : '');
+    return '<span class="badge ' + cls + '">' + esc(state || 'unknown') + '</span>';
+  }
+
+  $('devices').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr[data-dev]'); if (!tr) return;
+    Array.prototype.forEach.call($('devices').rows, function (r) { r.classList.remove('sel'); });
+    tr.classList.add('sel');
+    openDevice(tr.dataset.dev);
+  });
+
+  // ---------- device detail ----------
+  async function openDevice(id) {
+    show('detailBox', true); show('lapsOut', false); reveal('detailBox'); setMsg($('actMsg'), 'Loading …');
+    $('detail').innerHTML = ''; $('compliance').innerHTML = '';
+    try {
+      var d = await graph('GET', 'v1.0/deviceManagement/managedDevices/' + id + '?$select=' + DEV_SELECT);
+      current = d;
+      $('detailTitle').textContent = d.deviceName;
+      $('intuneLink').href = 'https://intune.microsoft.com/#view/Microsoft_Intune_Devices/DeviceSettingsMenuBlade/~/overview/mdmDeviceId/' + encodeURIComponent(d.id);
+      var rows = [
+        ['Compliance', badge(d.complianceState), true],
+        ['Last sync', fmtDate(d.lastSyncDateTime)],
+        ['Primary user', (d.userDisplayName || '') + (d.userPrincipalName ? ' (' + d.userPrincipalName + ')' : '')],
+        ['OS', d.operatingSystem + ' ' + d.osVersion],
+        ['Model', (d.manufacturer || '') + ' ' + (d.model || '')],
+        ['Serial number', d.serialNumber],
+        ['Ownership', d.managedDeviceOwnerType],
+        ['Encrypted', d.isEncrypted ? 'Yes' : 'No'],
+        ['Enrolled', fmtDate(d.enrolledDateTime)],
+        ['Entra device ID', d.azureADDeviceId]
+      ];
+      $('detail').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + (r[2] ? r[1] : esc(r[1])) + '</td></tr>'; }).join('');
+      var isWin = /windows/i.test(d.operatingSystem || '');
+      $('btnLaps').disabled = !isWin || !d.azureADDeviceId || d.azureADDeviceId === '00000000-0000-0000-0000-000000000000';
+      setMsg($('actMsg'), '');
+      loadCompliance(id);
+    } catch (e) { setMsg($('actMsg'), e.message, 'err'); }
+  }
+
+  async function loadCompliance(id) {
+    // Report API instead of managedDevices/{id}/deviceCompliancePolicyStates: one row per policy, with last contact
+    try {
+      var r = await graph('POST', 'beta/deviceManagement/reports/getDevicePoliciesComplianceReport', null,
+        { filter: "(DeviceId eq '" + id + "')", select: ['PolicyName', 'PolicyStatus', 'LastContact'] });
+      var cols = (r.Schema || []).map(function (c) { return c.Column; });
+      var iName = cols.indexOf('PolicyName'), iState = cols.indexOf('PolicyStatus_loc'), iLast = cols.indexOf('LastContact');
+      var rows = r.Values || [];
+      $('compliance').innerHTML = rows.length ? '<tr><th>Policy</th><th>State</th><th>Last contact</th></tr>' + rows.map(function (v) {
+        var st = String(v[iState] || '');
+        return '<tr><td>' + esc(v[iName]) + '</td><td>' + badge(st) + '</td><td>' + esc(fmtDate(v[iLast])) + '</td></tr>';
+      }).join('') : '<tr><td>No compliance policy assigned or no data yet.</td></tr>';
+    } catch (e) { $('compliance').innerHTML = '<tr><td>' + esc(e.message) + '</td></tr>'; }
+  }
+
+  async function action(name, label) {
+    if (!current) return;
+    setMsg($('actMsg'), label + ' …');
+    try {
+      await graph('POST', 'v1.0/deviceManagement/managedDevices/' + current.id + '/' + name);
+      setMsg($('actMsg'), label + ' sent to ' + current.deviceName + '. The device acts on its next check-in.', 'ok');
+    } catch (e) { setMsg($('actMsg'), label + ' failed – ' + e.message, 'err'); }
+  }
+
+  $('btnSync').addEventListener('click', function () { action('syncDevice', 'Sync'); });
+  $('btnReboot').addEventListener('click', function () {
+    if (!current) return;
+    if (confirm('Restart ' + current.deviceName + ' now? The user may lose unsaved work.')) action('rebootNow', 'Restart');
+  });
+  $('btnRefresh').addEventListener('click', function () { if (current) openDevice(current.id); });
+
+  $('btnLaps').addEventListener('click', async function () {
+    if (!current) return;
+    setMsg($('actMsg'), 'Reading LAPS password …');
+    try {
+      var r = await graph('GET', 'v1.0/directory/deviceLocalCredentials/' + current.azureADDeviceId + '?$select=credentials,deviceName,lastBackupDateTime,refreshDateTime');
+      var creds = (r.credentials || []).slice().sort(function (a, b) { return new Date(b.backupDateTime) - new Date(a.backupDateTime); });
+      if (!creds.length) { setMsg($('actMsg'), 'No LAPS password backed up for this device.', 'err'); return; }
+      var c = creds[0], pw;
+      try { pw = new TextDecoder().decode(Uint8Array.from(atob(c.passwordBase64), function (ch) { return ch.charCodeAt(0); })); } catch (e) { pw = '(could not decode)'; }
+      $('laps').innerHTML =
+        '<tr><td>Account</td><td>' + esc(c.accountName) + '</td></tr>' +
+        '<tr><td>Password</td><td><span class="pw" id="pwVal" data-pw="' + esc(pw) + '">••••••••••••</span> <button class="small" id="pwShow">Show</button> <button class="small" id="pwCopy">Copy</button></td></tr>' +
+        '<tr><td>Backed up</td><td>' + esc(fmtDate(c.backupDateTime)) + '</td></tr>' +
+        '<tr><td>Next rotation</td><td>' + esc(fmtDate(r.refreshDateTime)) + '</td></tr>';
+      show('lapsOut', true);
+      setMsg($('actMsg'), 'Reading the password is written to the Entra audit log.', 'ok');
+    } catch (e) {
+      setMsg($('actMsg'), 'LAPS failed – ' + e.message + (e.status === 403 ? ' (needs DeviceLocalCredential.Read.All and the Entra role Cloud Device Administrator or Intune Administrator)' : ''), 'err');
+    }
+  });
+
+  $('laps').addEventListener('click', function (e) {
+    var el = $('pwVal'); if (!el) return;
+    if (e.target.id === 'pwShow') { var shown = el.textContent === el.dataset.pw; el.textContent = shown ? '••••••••••••' : el.dataset.pw; e.target.textContent = shown ? 'Show' : 'Hide'; }
+    if (e.target.id === 'pwCopy') { navigator.clipboard.writeText(el.dataset.pw).then(function () { e.target.textContent = 'Copied'; setTimeout(function () { e.target.textContent = 'Copy'; }, 1500); }); }
+  });
+
+  // ---------- start ----------
+  if (typeof msal === 'undefined') { setMsg($('setupMsg'), 'The sign-in library could not be loaded (cdn.jsdelivr.net blocked?).', 'err'); return; }
+  init().catch(function (e) { setMsg($('setupMsg'), e.message, 'err'); });
+})();
+</script>
+{% endraw %}
