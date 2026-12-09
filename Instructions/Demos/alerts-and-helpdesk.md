@@ -1,3 +1,6 @@
+---
+title: 'Demo – Alerts and a helpdesk view'
+---
 
 # Demo – Alerts on Intune changes and a browser helpdesk view (Lesson 15)
 

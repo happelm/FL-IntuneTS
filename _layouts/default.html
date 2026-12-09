@@ -55,6 +55,9 @@
   {% assign labs = site.pages | where_exp: "p", "p.path contains 'Instructions/Exercises/'" | sort: "path" %}
   {% assign groups = labs | group_by_exp: "p", "p.lab.module" %}
   {% assign appendix = site.pages | where_exp: "p", "p.path == 'Instructions/Appendix.md'" | first %}
+  {% assign notes = site.pages | where_exp: "p", "p.path contains 'Instructions/Summaries/'" | sort: "path" %}
+  {% assign demos = site.pages | where_exp: "p", "p.path contains 'Instructions/Demos/'" | where_exp: "p", "p.name != 'README.md'" | sort: "path" %}
+  {% assign demoindex = site.pages | where_exp: "p", "p.path == 'Instructions/Demos/README.md'" | first %}
 
   <header class="topbar">
     <button class="menu-btn" type="button" onclick="document.body.classList.toggle('nav-open')">Exercises</button>
@@ -78,8 +81,22 @@
         {% endfor %}
       </ul>
       {% endfor %}
+      <h4>Builders</h4>
+      <ul>
+        {% assign bl = "compliance-builder|Custom compliance builder,remediation-builder|Remediation builder,dashboard-builder|Dashboard builder,intune-alert-builder|Intune alert builder" | split: "," %}
+        {% for b in bl %}{% assign bp = b | split: "|" %}{% assign bpath = 'Labfiles/Builders/' | append: bp[0] | append: '.html' %}{% assign bpg = site.pages | where: "path", bpath | first %}
+        {% if bpg %}<li><a href="{{ bpg.url | relative_url }}"{% if bpg.url == page.url %} class="active"{% endif %}>{{ bp[1] }}</a></li>{% endif %}{% endfor %}
+      </ul>
+      <h4>Demos</h4>
+      <ul>
+        {% if demoindex %}<li><a href="{{ demoindex.url | relative_url }}"{% if demoindex.url == page.url %} class="active"{% endif %}>Overview</a></li>{% endif %}
+        {% for d in demos %}<li><a href="{{ d.url | relative_url }}"{% if d.url == page.url %} class="active"{% endif %}>{{ d.title | remove_first: 'Demo – ' }}</a></li>{% endfor %}
+        {% assign hdp = site.pages | where: "path", "Labfiles/Demos/helpdesk.html" | first %}
+        {% if hdp %}<li><a href="{{ hdp.url | relative_url }}"{% if hdp.url == page.url %} class="active"{% endif %}>Help Desk Tool</a></li>{% endif %}
+      </ul>
       <h4>Reference</h4>
       <ul>
+        {% for n in notes %}<li><a href="{{ n.url | relative_url }}"{% if n.url == page.url %} class="active"{% endif %}>{{ n.title | split: ' – ' | first }}</a></li>{% endfor %}
         {% if appendix %}<li><a href="{{ appendix.url | relative_url }}"{% if appendix.url == page.url %} class="active"{% endif %}>Appendix</a></li>{% endif %}
       </ul>
     </nav>

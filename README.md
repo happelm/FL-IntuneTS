@@ -62,6 +62,10 @@ Web pages that write scripts and rule files for you. They sign in nowhere and se
 | [Dashboard builder](https://happelm.github.io/FL-IntuneTS/Labfiles/Builders/dashboard-builder.html) | Read-only script that writes an HTML dashboard from Graph (Exercise 15.1) |
 | [Intune alert builder](https://happelm.github.io/FL-IntuneTS/Labfiles/Builders/intune-alert-builder.html) | KQL and ARM templates for alerts on Intune changes and connector status (demo, Lesson 15) |
 
+### Day summaries
+
+[Day 1 – Troubleshooting enrollment and configuration](Instructions/Summaries/DAY_01_summary.md) · [Day 2 – Troubleshooting apps, compliance and support](Instructions/Summaries/DAY_02_summary.md) · [Day 3 – Automating Intune operations](Instructions/Summaries/DAY_03_summary.md)
+
 ### Appendix
 
 [Log map, collecting logs](Instructions/Appendix.md)

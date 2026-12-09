@@ -13,7 +13,7 @@ title: 'Help Desk Tool'
   .hd input[type=text] { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid #d0d7de; border-radius: 6px; background: #fff; }
   .hd .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
   .hd button { font: inherit; font-size: 14px; padding: 5px 14px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; }
-  .hd button.primary { background: #0078d4; border-color: #0078d4; color: #fff; }
+  .hd button.primary { background: #A80F29; border-color: #A80F29; color: #fff; }
   .hd button.danger { color: #cf222e; }
   .hd button.small { font-size: 12px; padding: 2px 10px; }
   .hd button:disabled { opacity: .5; cursor: default; }
@@ -26,7 +26,7 @@ title: 'Help Desk Tool'
   .hd .list td, .hd .list th { padding: 5px 8px; border-bottom: 1px solid #eaeef2; text-align: left; overflow-wrap: anywhere; }
   .hd .list tr.pick { cursor: pointer; }
   .hd .list tr.pick:hover { background: #f6f8fa; }
-  .hd .list tr.sel { background: #ddf4ff; }
+  .hd .list tr.sel { background: #FBEAEC; }
   .hd .kv { display: table; width: 100%; border-collapse: collapse; font-size: 14px; }
   .hd .kv td { padding: 4px 8px; border-bottom: 1px solid #eaeef2; overflow-wrap: anywhere; }
   .hd .kv td:first-child { width: 35%; color: #57606a; }
@@ -38,7 +38,7 @@ title: 'Help Desk Tool'
   .hd .hidden { display: none !important; }
   main.content { max-width: none; }
   .hd .blades { display: flex; gap: 12px; overflow-x: auto; align-items: flex-start; padding-bottom: 8px; scroll-behavior: smooth; }
-  .hd .blade { flex: 0 0 auto; width: 420px; border: 1px solid #d0d7de; border-top: 3px solid #0078d4; border-radius: 6px; padding: 10px 14px 14px; background: #fff; max-height: 78vh; overflow-y: auto; box-sizing: border-box; }
+  .hd .blade { flex: 0 0 auto; width: 420px; border: 1px solid #d0d7de; border-top: 3px solid #A80F29; border-radius: 6px; padding: 10px 14px 14px; background: #fff; max-height: 78vh; overflow-y: auto; box-sizing: border-box; }
   .hd .blade.wide { width: 520px; }
   .hd .blade header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
   .hd .blade header h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
@@ -50,47 +50,34 @@ title: 'Help Desk Tool'
 <div class="hd">
 <h1>Help Desk Tool</h1>
 <figure class="hd-hero" aria-label="How the Help Desk tool works">
-<svg viewBox="0 0 900 190" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, -apple-system, sans-serif">
-  <defs><marker id="hdArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0078d4"/></marker></defs>
-  <rect x="0" y="0" width="900" height="190" rx="10" fill="#f3f8fd"/>
-  <!-- agent -->
-  <g transform="translate(40,30)">
-    <rect width="160" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
-    <circle cx="80" cy="42" r="16" fill="#243a5e"/>
-    <path d="M52 82 q28 -30 56 0" fill="#243a5e"/>
-    <path d="M60 42 a20 20 0 0 1 40 0" fill="none" stroke="#0078d4" stroke-width="4"/>
-    <rect x="56" y="40" width="7" height="12" rx="3" fill="#0078d4"/><rect x="97" y="40" width="7" height="12" rx="3" fill="#0078d4"/>
-    <text x="80" y="104" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Help desk agent</text>
+<svg viewBox="0 0 900 220" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <title>How the Help Desk tool works</title>
+  <!-- band -->
+  <rect x="0" y="0" width="900" height="220" rx="8" fill="#fff" stroke="#e1e4e8"/>
+  <path d="M8 0 h884 a8 8 0 0 1 8 8 v46 h-900 v-46 a8 8 0 0 1 8 -8 z" fill="#A80F29"/>
+  <rect x="0" y="54" width="900" height="4" fill="#09A9AB"/>
+  <g transform="translate(24,19)"><rect width="9" height="16" fill="#fff"/><rect x="12" width="9" height="16" fill="#8A0C22" stroke="#fff" stroke-opacity=".4"/><rect x="24" width="9" height="16" fill="#FFC000"/></g>
+  <text x="72" y="33" font-size="17" font-weight="700" fill="#fff">First-level support in the browser</text>
+  <text x="876" y="33" text-anchor="end" font-size="12" fill="#fff" fill-opacity=".85">no server · no secret · your own sign-in</text>
+  <!-- chevron chain -->
+  <g font-size="14" font-weight="700" fill="#fff">
+    <path d="M24 78 h250 l22 34 l-22 34 h-250 z" fill="#19242F"/>
+    <text x="40" y="106">Help desk agent</text>
+    <text x="40" y="126" font-size="11.5" font-weight="400" fill="#E7F6F6">signs in with own account</text>
+    <path d="M304 78 h270 l22 34 l-22 34 h-270 l22 -34 z" fill="#09A9AB"/>
+    <text x="340" y="106">This page + Microsoft Graph</text>
+    <text x="340" y="126" font-size="11.5" font-weight="400" fill="#fff">delegated token, MSAL in the browser</text>
+    <path d="M604 78 h272 v68 h-272 l22 -34 z" fill="#A80F29"/>
+    <text x="640" y="106">Intune and Microsoft Entra</text>
+    <text x="640" y="126" font-size="11.5" font-weight="400" fill="#FBEAEC">RBAC · scope tags · MAA · audit log</text>
   </g>
-  <!-- browser -->
-  <g transform="translate(250,30)">
-    <rect width="160" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
-    <rect x="14" y="14" width="132" height="62" rx="4" fill="#e6f0fa"/>
-    <rect x="14" y="14" width="132" height="12" rx="4" fill="#0078d4"/>
-    <rect x="22" y="34" width="36" height="34" rx="2" fill="#fff"/><rect x="62" y="34" width="36" height="34" rx="2" fill="#fff"/><rect x="102" y="34" width="36" height="34" rx="2" fill="#fff"/>
-    <text x="80" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Browser page</text>
-    <text x="80" y="115" text-anchor="middle" font-size="11" fill="#57606a">no server, no secret</text>
+  <!-- steps -->
+  <g font-size="12.5" fill="#19242F">
+    <g transform="translate(24,168)"><circle cx="12" cy="12" r="12" fill="#FFC000"/><text x="12" y="16.5" text-anchor="middle" font-weight="700">1</text><text x="32" y="16.5">Find the user</text></g>
+    <g transform="translate(200,168)"><circle cx="12" cy="12" r="12" fill="#FFC000"/><text x="12" y="16.5" text-anchor="middle" font-weight="700">2</text><text x="32" y="16.5">Pick the device</text></g>
+    <g transform="translate(386,168)"><circle cx="12" cy="12" r="12" fill="#FFC000"/><text x="12" y="16.5" text-anchor="middle" font-weight="700">3</text><text x="32" y="16.5">Check compliance and LAPS</text></g>
+    <g transform="translate(626,168)"><circle cx="12" cy="12" r="12" fill="#FFC000"/><text x="12" y="16.5" text-anchor="middle" font-weight="700">4</text><text x="32" y="16.5">Sync or restart – logged as you</text></g>
   </g>
-  <!-- graph -->
-  <g transform="translate(460,30)">
-    <rect width="160" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
-    <g stroke="#0078d4" stroke-width="2"><line x1="80" y1="44" x2="52" y2="28"/><line x1="80" y1="44" x2="108" y2="28"/><line x1="80" y1="44" x2="52" y2="66"/><line x1="80" y1="44" x2="108" y2="66"/></g>
-    <circle cx="80" cy="44" r="11" fill="#0078d4"/><circle cx="52" cy="28" r="7" fill="#50e6ff"/><circle cx="108" cy="28" r="7" fill="#50e6ff"/><circle cx="52" cy="66" r="7" fill="#50e6ff"/><circle cx="108" cy="66" r="7" fill="#50e6ff"/>
-    <text x="80" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Microsoft Graph</text>
-    <text x="80" y="115" text-anchor="middle" font-size="11" fill="#57606a">delegated, your token</text>
-  </g>
-  <!-- intune -->
-  <g transform="translate(670,30)">
-    <rect width="190" height="120" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
-    <rect x="22" y="20" width="62" height="42" rx="4" fill="#243a5e"/><rect x="28" y="26" width="50" height="30" fill="#e6f0fa"/><rect x="45" y="62" width="16" height="6" fill="#243a5e"/>
-    <rect x="98" y="18" width="26" height="46" rx="5" fill="#243a5e"/><rect x="102" y="24" width="18" height="32" fill="#e6f0fa"/>
-    <path d="M150 18 l18 7 v14 c0 12 -8 20 -18 24 c-10 -4 -18 -12 -18 -24 v-14 z" fill="#008575"/>
-    <path d="M142 40 l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="3"/>
-    <text x="95" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#243a5e">Intune and Entra</text>
-    <text x="95" y="115" text-anchor="middle" font-size="11" fill="#57606a">RBAC, scope tags, MAA, audit</text>
-  </g>
-  <g stroke="#0078d4" stroke-width="2.5" marker-end="url(#hdArr)"><line x1="204" y1="90" x2="244" y2="90"/><line x1="414" y1="90" x2="454" y2="90"/><line x1="624" y1="90" x2="664" y2="90"/></g>
-  <text x="450" y="176" text-anchor="middle" font-size="12" fill="#57606a">Find user → pick device → compliance, LAPS, sync, restart</text>
 </svg>
 </figure>
 
