@@ -39,8 +39,17 @@ Run sections 3 and 4 on SRV1, signed in as a Domain Admin and Enterprise Admin. 
 
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-Install-Module -Name AzureADHybridAuthenticationManagement -AllowClobber
+Install-Module -Name AzureADHybridAuthenticationManagement -RequiredVersion 2.4.71.0 -AllowClobber
 ```
+
+> **Install version 2.4.71.0.** Version 2.6.269.0 (published 2026-12-08) sets up the VC++ runtime and then stops in `Set-AzureADKerberosServer` with *Could not load file or assembly 'Microsoft.Identity.Client.Broker, Version=4.83.3.0'* – `Microsoft.Identity.Client.Broker.dll` is missing from the package (seen on the trainer pod, 2026-12-15). If 2.6.269.0 is installed already, remove it, or import the older version explicitly in a new session:
+>
+> ```powershell
+> Uninstall-Module AzureADHybridAuthenticationManagement -RequiredVersion 2.6.269.0
+> Import-Module AzureADHybridAuthenticationManagement -RequiredVersion 2.4.71.0
+> ```
+>
+> Before the next rebuild, run `Find-Module AzureADHybridAuthenticationManagement -AllVersions` to see whether a fixed version is out.
 
 Create the Kerberos server object and the trusted domain object in one step with `-SetupCloudTrust` ([Learn](https://learn.microsoft.com/azure/azure-sql/managed-instance/winauth-azuread-setup-incoming-trust-based-flow#create-and-configure-the-microsoft-entra-kerberos-trusted-domain-object)). If the Kerberos server object already exists, the same command adds only the trusted domain object. Use the UPN of a Hybrid Identity Administrator; sign in with MFA when prompted. The commands use your current domain sign-in, so `-DomainCredential` isn't needed.
 
