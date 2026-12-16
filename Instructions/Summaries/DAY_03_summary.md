@@ -41,7 +41,7 @@ title: 'Day 3 summary – Automating Intune operations'
 - **The toolbox** (`C:\Toolbox`): `Get-IntunePolicyAssignmentsByGroup.ps1 -DeviceName` (what hits this device, transitively, plus All devices), `Find-UnassignedIntuneObjects.ps1` (objects that reach nobody), `Export-IntuneReport.ps1` (admin center reports as CSV). Read the first 100 lines of a script before you run it.
 - **Exercise 12.1** took one question from the admin center through Graph Explorer into PowerShell and answered it for CL3 with the toolbox.
 
-Sources: Microsoft Learn – Use Graph Explorer · Get started with the Microsoft Graph PowerShell SDK · Use Microsoft Graph PowerShell authentication commands · Use app-only authentication with the Microsoft Graph PowerShell SDK · Use Multi Admin Approval with the Microsoft Graph API.
+Sources: Microsoft Learn – [Use Graph Explorer](https://learn.microsoft.com/graph/graph-explorer/graph-explorer-overview) · [Get started with the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/powershell/microsoftgraph/get-started) · [Use Microsoft Graph PowerShell authentication commands](https://learn.microsoft.com/powershell/microsoftgraph/authentication-commands) · [Use app-only authentication with the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/powershell/microsoftgraph/app-only) · [Use Multi Admin Approval with the Microsoft Graph API](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval-graph-api).
 
 ## Lesson 13 – Change at scale, safely
 
@@ -54,7 +54,7 @@ Sources: Microsoft Learn – Use Graph Explorer · Get started with the Microsof
 - **MSI vs. setup.exe:** the pipeline reads product code and version from an MSI; for setup.exe you supply silent switches, uninstall command and detection rule. The IME is a 32-bit process – write uninstall paths in full.
 - **Exercises 13.1 and 13.2:** rename with dry run and undo; 7-Zip as Win32 app with one script call (VLC as setup.exe if time permits).
 
-Sources: Microsoft Learn – Paging Microsoft Graph data in your app · Microsoft Graph throttling guidance · Microsoft Graph service-specific throttling limits · Win32 app management · Graph win32LobApp resource type.
+Sources: Microsoft Learn – [Paging Microsoft Graph data in your app](https://learn.microsoft.com/graph/paging) · [Microsoft Graph throttling guidance](https://learn.microsoft.com/graph/throttling) · [Microsoft Graph service-specific throttling limits](https://learn.microsoft.com/graph/throttling-limits) · [Win32 app management](https://learn.microsoft.com/intune/app-management/deployment/win32) · [Graph win32LobApp resource type](https://learn.microsoft.com/graph/api/resources/intune-apps-win32lobapp?view=graph-rest-1.0).
 
 ## Lesson 14 – Generate, don't hand-write
 
@@ -72,7 +72,7 @@ Sources: Microsoft Learn – Paging Microsoft Graph data in your app · Microsof
 - **Portal, script or Device query:** the portal for one object now; a toolbox script for all objects at once; Device query for the live state of one device (registry, services, event logs, files, processes – device online, 15 queries per minute; `WindowsEvent` needs the log name in quotes).
 - **Exercise 14.1:** detect, enforce, prove – `HKLM\SOFTWARE\flaneX\Baseline` checked by custom compliance, fixed by a remediation, proven with Device query.
 
-Sources: Microsoft Learn – Remediations · Custom compliance settings · Custom compliance discovery scripts · Custom compliance JSON files · Device query · Intune data platform schema.
+Sources: Microsoft Learn – [Remediations](https://learn.microsoft.com/intune/device-management/tools/deploy-remediations) · [Custom compliance settings](https://learn.microsoft.com/intune/device-security/compliance/custom-settings) · [Custom compliance discovery scripts](https://learn.microsoft.com/intune/device-security/compliance/create-custom-script) · [Custom compliance JSON files](https://learn.microsoft.com/intune/device-security/compliance/create-custom-json) · [Device query](https://learn.microsoft.com/intune/advanced-analytics/device-query) · [Intune data platform schema](https://learn.microsoft.com/intune/advanced-analytics/ref-data-platform-schema).
 
 ## Lesson 15 – Report, monitor, alert
 
@@ -90,7 +90,7 @@ Sources: Microsoft Learn – Remediations · Custom compliance settings · Custo
 - **Demo – alerts and a helpdesk view:** the Intune alert builder turns audit events into log search alerts with mail; a daily runbook with a managed identity checks connectors and tokens; the helpdesk page uses delegated Graph, so RBAC, scope tags and Multi Admin Approval apply. Multi Admin Approval prevents, alerts report.
 - **Exercise 15.1** answered now, since when and who for CL3 and built a dashboard with the dashboard builder.
 
-Sources: Microsoft Learn – Export Intune reports using Graph APIs · Intune Data Warehouse data model · Connect to the Data Warehouse with Power BI · Send Intune log data to Azure Monitor · Azure Monitor tables for Intune · Use access policies to require multi admin approval.
+Sources: Microsoft Learn – [Export Intune reports using Graph APIs](https://learn.microsoft.com/intune/device-management/reports/export-graph-apis) · [Intune Data Warehouse data model](https://learn.microsoft.com/intune/developer/data-warehouse/ref-data-model) · [Connect to the Data Warehouse with Power BI](https://learn.microsoft.com/intune/developer/data-warehouse/connect-power-bi) · [Send Intune log data to Azure Monitor](https://learn.microsoft.com/intune/governance/integrate-azure-monitor) · [Azure Monitor tables for Intune](https://learn.microsoft.com/azure/azure-monitor/reference/tables-category) · [Use access policies to require multi admin approval](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval).
 
 ## Lesson 16 – Scripts with AI and the final case
 
@@ -99,4 +99,4 @@ Sources: Microsoft Learn – Export Intune reports using Graph APIs · Intune Da
 - **Prove it before you run it:** `Invoke-ScriptAnalyzer`; `Find-MgGraphCommand -Uri … -Method GET` and the Graph reference for endpoint and permission; Graph Explorer for the response shape; search for POST, PATCH, PUT, DELETE and ReadWrite scopes; compare one result with the portal. Typical AI errors: beta-only endpoints, invented properties, no paging loop, write scopes "to be safe".
 - **Final case (Exercise 16.2):** scope first, then the layers on the client, then the evidence – without the admin center. Root cause, the line or value that proves it, and the fix.
 
-Sources: Microsoft Learn – Microsoft 365 Copilot Chat overview · Microsoft Copilot in Intune · Find-MgGraphCommand.
+Sources: Microsoft Learn – [Microsoft 365 Copilot Chat overview](https://learn.microsoft.com/copilot/plan/copilot-overview) · [Microsoft Copilot in Intune](https://learn.microsoft.com/intune/copilot/) · [Find-MgGraphCommand](https://learn.microsoft.com/powershell/module/microsoft.graph.authentication/find-mggraphcommand).

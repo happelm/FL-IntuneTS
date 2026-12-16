@@ -37,7 +37,7 @@ title: 'Day 2 summary – Troubleshooting apps, compliance and support'
 - **Apple Account sign-in:** a Managed Apple Account on a supervised device can browse the App Store but not download; deploy apps as VPP device licenses.
 - **Exercise 5.1** followed `flaneX-CMTrace` from assignment to Installed in `AppWorkload.log`, the registry and the portal.
 
-Sources: Microsoft Learn – Intune management extension (Win32 app management) · Troubleshoot Win32 app issues · App protection policies overview · App configuration policies. Community: msendpointmgr.com – Win32 app state messages demystified; anoopcnair.com – Win32 app troubleshooting.
+Sources: Microsoft Learn – [Intune management extension (Win32 app management)](https://learn.microsoft.com/intune/device-management/tools/management-extension-windows) · [Troubleshoot Win32 app issues](https://learn.microsoft.com/intune/app-management/deployment/troubleshoot-win32) · [App protection policies overview](https://learn.microsoft.com/intune/app-management/protection/overview) · [App configuration policies](https://learn.microsoft.com/intune/app-management/configuration/overview). Community: [msendpointmgr.com – Win32 app state messages demystified](https://msendpointmgr.com/2023/08/28/win32-app-state-messages-demystified/); anoopcnair.com – Win32 app troubleshooting.
 
 ## Lesson 6 – Scripts and remediations
 
@@ -47,7 +47,7 @@ Sources: Microsoft Learn – Intune management extension (Win32 app management) 
 - **Typical ticket:** the detection script writes output but exits 0 – the remediation never starts.
 - **Exercise 6.1** followed `flaneX-Folder` in `AgentExecutor.log` and `flaneX-Reg` in `HealthScripts.log`: issue found, fixed, detected again.
 
-Sources: Microsoft Learn – Use PowerShell scripts on Windows devices in Intune · Remediations.
+Sources: Microsoft Learn – [Use PowerShell scripts on Windows devices in Intune](https://learn.microsoft.com/intune/device-management/tools/run-powershell-scripts-windows) · [Remediations](https://learn.microsoft.com/intune/device-management/tools/deploy-remediations).
 
 ## Lesson 7 – Compliance and Conditional Access
 
@@ -56,7 +56,7 @@ Sources: Microsoft Learn – Use PowerShell scripts on Windows devices in Intune
 - **Tracing a block:** Entra admin center → Sign-in logs, filter on the user and Conditional Access = Failure. The Conditional Access tab names the policy, Device info shows what Entra knew, Troubleshoot event and What If help further. Error 53000 = DeviceNotCompliant, 53001 = DeviceNotDomainJoined, 53003 = BlockedByConditionalAccess. Empty device info: the browser didn't pass the device identity (Edge signed in, or Chrome with the Microsoft Single Sign On extension).
 - **Exercise 7.1** made CL3 noncompliant with `flaneX-MinOS`, showed the block on office.com and repaired it.
 
-Sources: Microsoft Learn – Device compliance get started · Troubleshooting sign-in problems with Conditional Access · Conditional Access conditions.
+Sources: Microsoft Learn – [Device compliance get started](https://learn.microsoft.com/intune/device-security/compliance/overview) · [Troubleshooting sign-in problems with Conditional Access](https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access) · [Conditional Access conditions](https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-conditions).
 
 ## Lesson 8 – SSO and Microsoft Entra Kerberos
 
@@ -67,7 +67,7 @@ Sources: Microsoft Learn – Device compliance get started · Troubleshooting si
 - **Web sign-in** isn't supported on hybrid joined or domain-joined devices.
 - **Exercise 8.1** reached the lab files on Azure Files with Windows Hello and no password prompt.
 
-Sources: Microsoft Learn – Passwordless security key sign-in to on-premises resources · Windows Hello for Business cloud Kerberos trust deployment guide · Microsoft Entra Kerberos for hybrid identities on Azure Files · Troubleshoot devices by using the dsregcmd command · Hybrid join using Microsoft Entra Kerberos · Web sign-in for Windows.
+Sources: Microsoft Learn – [Passwordless security key sign-in to on-premises resources](https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises) · [Windows Hello for Business cloud Kerberos trust deployment guide](https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust) · [Microsoft Entra Kerberos for hybrid identities on Azure Files](https://learn.microsoft.com/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable) · [Troubleshoot devices by using the dsregcmd command](https://learn.microsoft.com/entra/identity/devices/troubleshoot-device-dsregcmd) · [Hybrid join using Microsoft Entra Kerberos](https://learn.microsoft.com/entra/identity/devices/how-to-hybrid-join-using-microsoft-entra-kerberos) · [Web sign-in for Windows](https://learn.microsoft.com/windows/security/identity-protection/web-sign-in/).
 
 ## Lesson 9 – Legacy management conflicts (demo)
 
@@ -76,7 +76,7 @@ Sources: Microsoft Learn – Passwordless security key sign-in to on-premises re
 - **Leaving co-management:** remove the device from the enablement collection, then `ccmsetup.exe /uninstall`; the authority falls back to Intune. If devices stay co-managed, clean up the residue.
 - **Group Policy or MDM:** Group Policy wins by default; MDM Wins Over GP flips that for Policy CSP settings. Proof: Blocked Group Policies in `MDMDiagReport.html`.
 
-Sources: Microsoft Learn – Policy CSP ControlPolicyConflict. Community: Microsoft Community Hub – Co-management settings: Windows Autopilot with co-management.
+Sources: Microsoft Learn – [Policy CSP ControlPolicyConflict](https://learn.microsoft.com/windows/client-management/mdm/policy-csp-controlpolicyconflict). Community: Microsoft Community Hub – Co-management settings: Windows Autopilot with co-management.
 
 ## Lesson 10 – Support, retire and community tools
 
@@ -97,4 +97,4 @@ Sources: Microsoft Learn – Policy CSP ControlPolicyConflict. Community: Micros
 - **Intune Debug Toolkit v3 (community, MSEndpointMgr):** one app with IME Diagnostics, Win32 App Re-run / Inspector, Remediations Reader, SyncML Viewer, MDM event log and more. Exercise 10.1 used it against the objects from Exercises 5.1 and 6.1. It speeds you up – the raw log is still the evidence.
 - **Letting AI read a log:** remove tenant IDs, user and device names first; check every answer against the log.
 
-Sources: Microsoft Learn – Remove apps and configurations · Connect to remote Microsoft Entra joined device · Device action: retire / delete / wipe · Troubleshooting device actions in Intune · Device action: pause Config Refresh. Community: MSEndpointMgr – Intune Debug Toolkit.
+Sources: Microsoft Learn – [Remove apps and configurations](https://learn.microsoft.com/intune/device-management/actions/remove-apps-config) · [Connect to remote Microsoft Entra joined device](https://learn.microsoft.com/windows/client-management/client-tools/connect-to-remote-aadj-pc) · [Device action: retire / delete / wipe](https://learn.microsoft.com/intune/device-management/actions/retire) · [Troubleshooting device actions in Intune](https://learn.microsoft.com/troubleshoot/mem/intune/troubleshoot-device-actions) · [Device action: pause Config Refresh](https://learn.microsoft.com/intune/device-management/actions/pause-config-refresh). Community: MSEndpointMgr – Intune Debug Toolkit.

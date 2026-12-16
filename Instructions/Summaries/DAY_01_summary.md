@@ -49,7 +49,7 @@ title: 'Day 1 summary – Troubleshooting enrollment and configuration'
 - **Log Analytics:** Reports → Diagnostics settings streams AuditLogs, OperationalLogs, DeviceComplianceOrg and IntuneDevices to a workspace, storage account or event hub. KQL then answers "noncompliant since when?" and "who changed what?"
 - **Field case (anonymized):** remediations for Cloud PCs ran only in the morning because the Cloud PCs were powered off outside active hours. Identity, enrollment and delivery were fine – execution never happened.
 
-Sources: Microsoft Learn – Use the troubleshooting pane · Tenant status · Get support · Send Intune log data to Azure Storage, Event Hubs or Log Analytics.
+Sources: Microsoft Learn – [Use the troubleshooting pane](https://learn.microsoft.com/intune/fundamentals/it-pro-support/help-desk-operators) · [Tenant status](https://learn.microsoft.com/intune/governance/tenant-status) · [Get support](https://learn.microsoft.com/intune/fundamentals/it-pro-support/get-support-admin-center) · [Send Intune log data to Azure Storage, Event Hubs or Log Analytics](https://learn.microsoft.com/intune/governance/integrate-azure-monitor).
 
 ## Lesson 2 – Reading Intune log files
 
@@ -69,7 +69,7 @@ Sources: Microsoft Learn – Use the troubleshooting pane · Tenant status · Ge
 - **Deep dive:** `mdmdiagnosticstool.exe -area … -zip …` writes the MDM report, registry dump and the Admin event log into one ZIP. SyncML Viewer (community, Oliver Kieselbach) shows the live OMA-DM traffic.
 - **Exercise 2.1** built your baseline of CL3 – the reference for every later lesson.
 
-Sources: Microsoft Learn – Diagnose MDM failures in Windows · Intune management extension (log list) · Collect diagnostics.
+Sources: Microsoft Learn – [Diagnose MDM failures in Windows](https://learn.microsoft.com/windows/client-management/mdm-collect-logs) · [Intune management extension (log list)](https://learn.microsoft.com/intune/device-management/tools/management-extension-windows#intune-management-extension-logs) · [Collect diagnostics](https://learn.microsoft.com/intune/device-management/actions/collect-diagnostics).
 
 ## Lesson 3 – Registration, enrollment and RBAC
 
@@ -88,7 +88,7 @@ Sources: Microsoft Learn – Diagnose MDM failures in Windows · Intune manageme
 | 2 – Missing scope tag | An unassigned template gets Default; every admin with Default can change or delete it, gate 3 never runs | A scope tag on every object; check the audit log before you assign |
 | 3 – Two assignments merge | Same permission category, different tags → permissions merge | Scoped permissions (preview, one-time switch, can't be undone) – fixes trap 3, not trap 2 |
 
-Traps 1–3 are the trainer's field experience, tested in the training tenant. Sources: Microsoft Learn – Diagnose MDM enrollment · Troubleshoot Windows enrollment errors · RBAC with Intune · Scope tags.
+Traps 1–3 are the trainer's field experience, tested in the training tenant. Sources: Microsoft Learn – [Diagnose MDM enrollment](https://learn.microsoft.com/windows/client-management/mdm-diagnose-enrollment) · [Troubleshoot Windows enrollment errors](https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/troubleshoot-windows-enrollment-errors) · [RBAC with Intune](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview) · [Scope tags](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags).
 
 ## Lesson 4 – Policy processing and conflicts
 
@@ -102,4 +102,4 @@ Traps 1–3 are the trainer's field experience, tested in the training tenant. S
 - **Config Refresh** (DMClient CSP): Windows reapplies MDM policies every 90 minutes by default (30–1,440), also offline. Pause it while you test manual changes.
 - **Exercise 4.1** followed one user and one device setting through SyncML Viewer into the registry.
 
-Sources: Microsoft Learn – Troubleshoot device profiles · Assign device profiles · Filter device properties · Settings catalog (device vs. user scope) · DMClient CSP. Community: Patch My PC blog (Rudy Ooms, 2026).
+Sources: Microsoft Learn – [Troubleshoot device profiles](https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-policies-in-microsoft-intune) · [Assign device profiles](https://learn.microsoft.com/intune/device-configuration/assign-device-profile) · [Filter device properties](https://learn.microsoft.com/intune/fundamentals/filters/ref-device-properties) · [Settings catalog (device vs. user scope)](https://learn.microsoft.com/intune/device-configuration/settings-catalog/#device-scope-vs-user-scope-settings) · [DMClient CSP](https://learn.microsoft.com/windows/client-management/mdm/dmclient-csp). Community: Patch My PC blog (Rudy Ooms, 2026).
